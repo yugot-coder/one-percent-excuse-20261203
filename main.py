@@ -11,6 +11,9 @@ LINE = "I didn't die at one percent \u2014 I resigned. That last percent was my 
 
 
 def main():
+    # The gate accepts a single line of 1-200 characters; guard both
+    # properties here so a future edit can never silently break them.
+    assert "\n" not in LINE and 1 <= len(LINE) <= 200
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(LINE + "\n")
